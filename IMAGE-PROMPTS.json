@@ -1,0 +1,156 @@
+{
+  "photos": [
+    {
+      "name": "modern-hands",
+      "prompt": "Tightly cropped natural wedding editorial photograph of a man's hand gently holding a woman's hand, modern black European suit sleeve and clean white shirt cuff, bride's ivory wedding dress visible as soft fabric at lower edge. Delicate plain gold wedding bands, realistic anatomy. No faces. Warm ivory and neutral natural light, understated burgundy bokeh far in background. Fine film grain, real candid photography, 2:3 portrait composition. No historical costumes, no armor, no cape, no fantasy, no text.",
+      "source": "C:\\Users\\Марьяна\\.codex\\generated_images\\01a255d6-9297-7571-a250-c2fb7aae9c21\\exec-519d6c35-0fb6-4c25-994a-56d1e0276326.png",
+      "file": "img/modern-hands.webp",
+      "tool": "built-in image_gen"
+    },
+    {
+      "name": "modern-walk",
+      "prompt": "Close framed authentic contemporary wedding photograph from behind of a bride and groom walking away hand in hand, groom in a classic modern black European tailored suit and bride in a plain warm white satin wedding dress with long veil. Frame from shoulders to mid-thigh, faces and front of heads not visible, couple fills 85 percent of frame, softly blurred pale stone city street background, natural warm overcast daylight, subtle fine film grain. 2:3 portrait. Real candid editorial photography. No palace, no medieval clothing, no armor, no historical styling, no text.",
+      "source": "C:\\Users\\Марьяна\\.codex\\generated_images\\01a255d6-9297-7571-a250-c2fb7aae9c21\\exec-e11989f6-fbc1-4407-8817-c70ef4193e05.png",
+      "file": "img/modern-walk.webp",
+      "tool": "built-in image_gen"
+    },
+    {
+      "name": "modern-embrace",
+      "prompt": "Intimate tightly cropped contemporary wedding editorial photograph from behind, bride in simple warm white bridal satin and a sheer veil leaning against groom in classic black European suit, her hand resting gently on his shoulder with a plain gold ring. Crop from back of shoulders to waist, no heads or faces visible. Warm ivory natural light, very subtle burgundy floral blur in distance. Natural skin and fabric detail, quiet real photographic moment, fine film grain, 2:3 portrait. No historical costumes, no fantasy, no text.",
+      "source": "C:\\Users\\Марьяна\\.codex\\generated_images\\01a255d6-9297-7571-a250-c2fb7aae9c21\\exec-1fd0009b-29d8-4884-94a6-d7cfddc7949a.png",
+      "file": "img/modern-embrace.webp",
+      "tool": "built-in image_gen"
+    }
+  ],
+  "decorations": [
+    {
+      "file": "img/ref-anthurium-left.webp",
+      "source": "SingleFile: asset-03.png",
+      "size": [
+        1200,
+        2134
+      ]
+    },
+    {
+      "file": "img/ref-anthurium-right.webp",
+      "source": "SingleFile: asset-07.png",
+      "size": [
+        1300,
+        1594
+      ]
+    },
+    {
+      "file": "img/ref-anemone-left.webp",
+      "source": "SingleFile: asset-04.png",
+      "size": [
+        970,
+        1200
+      ]
+    },
+    {
+      "file": "img/ref-anemone-location.webp",
+      "source": "SingleFile: asset-00.png",
+      "size": [
+        970,
+        1200
+      ]
+    },
+    {
+      "file": "img/ref-glove.webp",
+      "source": "SingleFile: asset-05.png",
+      "size": [
+        1300,
+        1733
+      ]
+    },
+    {
+      "file": "img/ref-chandelier.webp",
+      "source": "SingleFile: asset-06.png",
+      "size": [
+        1300,
+        1204
+      ]
+    },
+    {
+      "file": "img/ref-satin-top.webp",
+      "source": "SingleFile: asset-09.png",
+      "size": [
+        1300,
+        867
+      ]
+    },
+    {
+      "file": "img/ref-satin-bottom.webp",
+      "source": "SingleFile: asset-13.png",
+      "size": [
+        1300,
+        866
+      ]
+    },
+    {
+      "file": "img/ref-program-paper.webp",
+      "source": "SingleFile: asset-17.png",
+      "size": [
+        1300,
+        1857
+      ]
+    },
+    {
+      "file": "img/ref-bow.webp",
+      "source": "SingleFile: asset-18.png",
+      "size": [
+        679,
+        513
+      ]
+    },
+    {
+      "file": "img/ref-clip.webp",
+      "source": "SingleFile: asset-19.png",
+      "size": [
+        520,
+        520
+      ]
+    },
+    {
+      "file": "img/ref-banquet.webp",
+      "source": "SingleFile: asset-20.png",
+      "size": [
+        249,
+        249
+      ]
+    },
+    {
+      "file": "img/ref-fireworks.webp",
+      "source": "SingleFile: asset-21.png",
+      "size": [
+        246,
+        257
+      ]
+    },
+    {
+      "file": "img/ref-glasses.webp",
+      "source": "SingleFile: asset-22.png",
+      "size": [
+        249,
+        249
+      ]
+    },
+    {
+      "file": "img/ref-rings.webp",
+      "source": "SingleFile: asset-23.png",
+      "size": [
+        249,
+        233
+      ]
+    },
+    {
+      "file": "img/ref-hanging-roses.webp",
+      "source": "SingleFile: asset-31.png",
+      "size": [
+        1300,
+        1300
+      ]
+    }
+  ],
+  "note": "Decorations and outlined lettering are extracted from the user-supplied SingleFile reference. Burgundy decorations are toned using a CSS hue filter. Dress-code model and six swatches remain unchanged from code."
+}

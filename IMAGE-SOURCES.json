@@ -1,0 +1,16 @@
+[
+  {
+    "file": "img/location-registration-real.webp",
+    "source": "https://msk-zags.ru/dvorcy-moskvy/dvorec_brakosochetaniya_4",
+    "image": "https://msk-zags.ru/uploads/files/files/dvorec_brakosochetaniya_4_8.jpg",
+    "description": "Real photograph of the registry-office exterior gallery, downloaded and converted to WebP."
+  },
+  {
+    "file": "img/location-celebration-real.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Фасад_гостиницы.jpg",
+    "author": "Hilton Moscow Leningradskaya",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Resized and converted to WebP; displayed with CSS crop."
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "name": "new-tall-paper",
+    "prompt": "Reference image is a style and material reference for a wedding website asset. Generate a NEW much taller rectangular ivory lace paper stationery card, preserving the reference's fine perforated scalloped lace, warm ivory paper, delicate tiny cut-out holes, vintage ribbon motifs woven into the top and bottom lace border. Exact intended shape: very tall slender rectangle, width to height ratio 1:2.65, approximately 1024x2720. Large completely blank opaque warm ivory center covering 82% of width and 88% of height, narrow fine lace edge, lace must not be stretched or elongated: naturally repeat small lace details down the long sides. Full card and its scalloped outline entirely visible, minimal transparent margins of about 2%, straight flat frontal orthographic view. High quality crisp fine lace, realistic paper fibers, even soft light. NO text, NO bow, NO clips, NO flowers, NO extra objects. Genuinely transparent exterior and lace holes. Palette center warm white #FEF6EA, lace warm ivory with subtle champagne gold #DAA755 shadows.",
+    "source": "C:\\Users\\Марьяна\\.codex\\generated_images\\01a255d6-9297-7571-a250-c2fb7aae9c21\\exec-25ba047f-d584-4dd6-a71b-e8365e6c541a.png",
+    "file": "img/timeline-paper-tall.webp",
+    "size": [
+      770,
+      2043
+    ],
+    "tool": "built-in image_gen"
+  },
+  {
+    "name": "new-timer-paper",
+    "prompt": "Reference image is a style reference only. Create a NEW horizontally oriented rectangular burgundy lace paper stationery card for a wedding website countdown. Same delicate perforated scalloped lace edge and realistic fine paper craft as reference, but deep burgundy #631318 across the opaque central paper and lace border, subtle tonal highlights and tiny antique gold #DAA755 details in the lace. Exact intended outer shape width to height ratio 3:1, broad short horizontal rectangle. The full scalloped rectangular outline must be visible, minimal transparent margin 2%. Large completely blank burgundy center occupying 84% width and 66% height, suitable for a single row of four countdown values with captions. Fine narrow lace border, no stretching. Straight frontal orthographic view. Genuine transparent exterior and lace holes, no backdrop. NO text, NO numbers, NO bow, NO clip, NO flowers. High-quality sharp delicate lace and matte paper texture.",
+    "source": "C:\\Users\\Марьяна\\.codex\\generated_images\\01a255d6-9297-7571-a250-c2fb7aae9c21\\exec-8aeaade6-40d6-4c5d-9b5c-070fd92cddac.png",
+    "file": "img/countdown-paper-burgundy.webp",
+    "size": [
+      2172,
+      724
+    ],
+    "tool": "built-in image_gen"
+  }
+]

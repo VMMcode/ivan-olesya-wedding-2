@@ -1,0 +1,323 @@
+'use strict';
+
+/* --- Подъём карточки: исходные задержка, длительность и смещение --- */
+(() => {
+  const card = document.querySelector('[data-card-rise]');
+  const image = card?.querySelector('img');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!card || !image) return;
+  const run = () => {
+    if (!image.naturalWidth) return;
+    if (motion.matches) card.style.transform = 'translateY(calc(-290 * var(--u)))';
+    else card.classList.add('is-rising');
+  };
+  if (image.complete) run();
+  else image.addEventListener('load', run, { once: true });
+})();
+
+/* --- Кружки палитры: координаты и очередность из оригинала --- */
+(() => {
+  const scene = document.querySelector('[data-dresscode-scene]');
+  const image = scene?.querySelector('.dresscode__girl');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!scene || !image || motion.matches || !('IntersectionObserver' in window)) return;
+  let observer;
+  function prepare() {
+    if (!image.naturalWidth || motion.matches) return;
+    observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      scene.classList.add('is-visible');
+      observer.disconnect();
+    }, { threshold: .2 });
+    scene.classList.add('is-palette-ready');
+    observer.observe(scene);
+  }
+  if (image.complete) prepare();
+  else image.addEventListener('load', prepare, { once: true });
+  motion.addEventListener('change', () => {
+    if (!motion.matches) return;
+    observer?.disconnect();
+    scene.classList.remove('is-palette-ready');
+  });
+})();
+
+/* --- Подвешенные розы: исходное опускание на 200 единиц --- */
+(() => {
+  const roses = document.querySelector('[data-roses-drop]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!roses || motion.matches || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    roses.classList.add('is-dropping');
+    observer.disconnect();
+  }, { threshold: .2 });
+  observer.observe(roses);
+})();
+
+
+/* ===== Отсчёт до сбора гостей: 27 февраля 2027, 11:30 МСК ===== */
+(() => {
+  const section = document.querySelector('[data-countdown]');
+  if (!section) return;
+  const target = Date.parse(section.dataset.weddingDatetime);
+  if (!Number.isFinite(target)) return;
+  const keys = ['days', 'hours', 'minutes', 'seconds'];
+  const fields = keys.map(key => ({
+    value: section.querySelector(`[data-countdown-value="${key}"]`),
+    label: section.querySelector(`[data-countdown-label="${key}"]`),
+  }));
+  if (fields.some(field => !field.value || !field.label)) return;
+  const forms = [
+    ['день', 'дня', 'дней'],
+    ['час', 'часа', 'часов'],
+    ['минута', 'минуты', 'минут'],
+    ['секунда', 'секунды', 'секунд'],
+  ];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let interval;
+
+  function plural(value, words) {
+    const lastTwo = value % 100;
+    if (lastTwo >= 11 && lastTwo <= 14) return words[2];
+    const last = value % 10;
+    return words[last === 1 ? 0 : last >= 2 && last <= 4 ? 1 : 2];
+  }
+
+  function render(animate = true) {
+    // Всегда считаем от реального времени, включая возврат из фоновой вкладки.
+    const remaining = Math.max(0, Math.ceil((target - Date.now()) / 1000));
+    const values = [
+      Math.floor(remaining / 86400),
+      Math.floor(remaining / 3600) % 24,
+      Math.floor(remaining / 60) % 60,
+      remaining % 60,
+    ];
+    fields.forEach((field, index) => {
+      const text = String(values[index]).padStart(2, '0');
+      if (!field.digits || field.digits.length !== text.length) {
+        field.digits = [...text].map(character => {
+          const digit = document.createElement('span');
+          digit.className = 'countdown__digit';
+          digit.textContent = character;
+          return digit;
+        });
+        field.value.replaceChildren(...field.digits);
+      }
+      field.digits.forEach((digit, position) => {
+        if (digit.textContent === text[position]) return;
+        digit.textContent = text[position];
+        digit.classList.remove('is-tick');
+        if (animate && !reducedMotion.matches) {
+          void digit.offsetWidth; // Перезапуск только изменившегося разряда.
+          digit.classList.add('is-tick');
+        }
+      });
+      const label = plural(values[index], forms[index]);
+      if (field.label.textContent !== label) field.label.textContent = label;
+    });
+    if (remaining === 0) clearInterval(interval);
+  }
+
+  render(false);
+  if (target > Date.now()) interval = setInterval(render, 1000);
+  window.addEventListener('pageshow', () => render(false));
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) render(false);
+  });
+})();
+
+/* --- Тайминг: появления и центральная активная полоса из Артём/Анастасия --- */
+(() => {
+  const section = document.querySelector('.timeline');
+  const stages = [...(section?.querySelectorAll('[data-timeline-item]') || [])];
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!stages.length || motion.matches || !('IntersectionObserver' in window)) return;
+  const reveal = new IntersectionObserver(entries => {
+    let order = 0;
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.style.setProperty('--reveal-delay', `${Math.min(order++, 5) * .09}s`);
+      entry.target.classList.add('is-visible');
+      reveal.unobserve(entry.target);
+    });
+  }, { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+  section.querySelectorAll('.timeline__icon, .timeline__time, .timeline__name').forEach(element => {
+    element.classList.add('timeline__reveal');
+    reveal.observe(element);
+  });
+  const inBand = new Set();
+  let active = null;
+  const updateActive = () => {
+    if (!inBand.size) return;
+    const center = window.innerHeight / 2;
+    let best = null;
+    let bestDistance = Infinity;
+    inBand.forEach(element => {
+      const rect = element.getBoundingClientRect();
+      const distance = Math.abs(rect.top + rect.height / 2 - center);
+      if (distance < bestDistance) { best = element; bestDistance = distance; }
+    });
+    if (best && best !== active) {
+      active?.classList.remove('is-active');
+      best.classList.add('is-active');
+      active = best;
+    }
+  };
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.isIntersecting ? inBand.add(entry.target) : inBand.delete(entry.target));
+    updateActive();
+  }, { rootMargin: '-35% 0px -35% 0px' });
+  stages.forEach(stage => observer.observe(stage));
+  section.classList.add('is-scroll-ready');
+  motion.addEventListener('change', () => {
+    if (!motion.matches) return;
+    observer.disconnect(); reveal.disconnect();
+    section.classList.remove('is-scroll-ready');
+    section.querySelectorAll('.timeline__reveal').forEach(element => element.classList.add('is-visible'));
+  });
+})();
+
+/* --- Люстра выдвигается из-под ткани к заданной позиции --- */
+(() => {
+  const image = document.querySelector('[data-chandelier]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!image || motion.matches || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    image.classList.add('is-emerging');
+    observer.disconnect();
+  }, { threshold: .1 });
+  observer.observe(image);
+})();
+
+/* --- Анкета: зависимые вопросы, реальные запросы и явно обозначенное демо --- */
+(() => {
+  const form = document.querySelector('[data-rsvp-form]');
+  if (!form) return;
+  const status = document.querySelector('#rsvp-status');
+  const button = form.querySelector('[type="submit"]');
+  const dependent = form.querySelector('[data-attendance-dependent]');
+  const select = form.querySelector('#rsvp-drink');
+  const demoNote = document.querySelector('[data-demo-note]');
+  const demoControls = document.querySelector('[data-demo-controls]');
+  const endpoint = form.dataset.endpoint?.trim();
+  const demo = !endpoint && form.dataset.demo === 'true';
+  let instance;
+  let sending = false;
+  let savedPayload = '';
+
+  function setStatus(state, message) {
+    status.dataset.state = state;
+    status.textContent = message;
+  }
+  function syncAttendance() {
+    const declined = form.querySelector('[name="attendance"]:checked')?.value === 'no';
+    dependent.disabled = declined;
+    dependent.classList.toggle('is-muted', declined);
+    dependent.setAttribute('aria-disabled', String(declined));
+    select.disabled = declined;
+    select.required = !declined;
+    if (instance) {
+      instance.update();
+      instance.dropdown.classList.toggle('disabled', declined);
+      instance.dropdown.setAttribute('aria-disabled', String(declined));
+      instance.dropdown.setAttribute('aria-labelledby', 'rsvp-drink-label');
+      instance.dropdown.tabIndex = declined ? -1 : 0;
+    }
+  }
+  function busy(value) {
+    sending = value;
+    button.textContent = value ? 'Отправляем…' : 'Отправить ответ';
+    if (value) form.setAttribute('aria-busy', 'true');
+    else form.removeAttribute('aria-busy');
+  }
+  async function showDemo(result) {
+    if (sending) return;
+    busy(true);
+    setStatus('sending', 'Демонстрация: отправляем ответ…');
+    await new Promise(resolve => setTimeout(resolve, 900));
+    setStatus(result, result === 'success'
+      ? 'Демонстрация успеха: спасибо за ваш ответ! Данные не отправлялись.'
+      : 'Демонстрация ошибки: не удалось отправить ответ. Попробуйте ещё раз.');
+    busy(false);
+  }
+  if (select && window.NiceSelect) {
+    instance = window.NiceSelect.bind(select, { searchable: false, placeholder: 'Выберите напиток' });
+    select.parentElement.classList.add('is-enhanced');
+  }
+  if (demoNote) demoNote.hidden = !demo;
+  if (demoControls) {
+    demoControls.hidden = !demo;
+    demoControls.querySelectorAll('[data-demo-result]').forEach(control => {
+      control.addEventListener('click', () => showDemo(control.dataset.demoResult));
+    });
+  }
+  syncAttendance();
+  form.addEventListener('change', () => {
+    syncAttendance();
+    if (!sending) {
+      savedPayload = '';
+      setStatus('idle', demo ? 'Демонстрация формы: ответы не сохраняются.' : '');
+    }
+  });
+  select.addEventListener('invalid', event => {
+    if (!instance) return;
+    event.preventDefault();
+    instance.dropdown.focus();
+    if (!instance.dropdown.classList.contains('open')) instance.dropdown.click();
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (sending || !form.reportValidity()) return;
+    const data = Object.fromEntries(new FormData(form));
+    data.name = String(data.name || '').trim();
+    if (!data.name) {
+      setStatus('error', 'Укажите ваши имя и фамилию.');
+      form.querySelector('[name="name"]').focus();
+      return;
+    }
+    if (data.attendance === 'no') delete data.drink;
+    if (demo) { await showDemo('success'); return; }
+    if (!endpoint) {
+      setStatus('error', 'Отправка пока не подключена. Ваш ответ не отправлен.');
+      return;
+    }
+    const payload = JSON.stringify(data);
+    if (payload === savedPayload) {
+      setStatus('success', 'Этот ответ уже сохранён. Спасибо!');
+      return;
+    }
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    busy(true);
+    setStatus('sending', 'Сохраняем ваш ответ…');
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: payload, signal: controller.signal,
+      });
+      if (!response.ok) throw new Error('http');
+      const result = await response.json();
+      if (result.success !== true && result.ok !== true) throw new Error('not-saved');
+      savedPayload = payload;
+      setStatus('success', 'Спасибо! Ваш ответ сохранён.');
+    } catch (error) {
+      setStatus('error', error.name === 'AbortError'
+        ? 'Сервер не ответил вовремя. Ответ не подтверждён; попробуйте ещё раз.'
+        : 'Не удалось сохранить ответ. Проверьте соединение и попробуйте ещё раз.');
+    } finally {
+      clearTimeout(timeout);
+      busy(false);
+    }
+  });
+})();
+
+/* --- Кнопка чата доступна для просмотра, пока ссылка не получена --- */
+(() => {
+  const button = document.querySelector('button.contacts__button');
+  const status = document.querySelector('.contacts__status');
+  if (!button || !status) return;
+  button.addEventListener('click', () => {
+    status.textContent = 'Ссылка на чат гостей появится здесь позже.';
+  });
+})();

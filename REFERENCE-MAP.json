@@ -1,0 +1,27 @@
+{
+  "reference": "https://inviteforwedd.ru/pavelandvaleria/package1",
+  "base_width": 320,
+  "fonts": [
+    "Sloop Script Pro",
+    "Vetrino",
+    "Montserrat"
+  ],
+  "existing_heading_svg_count": 9,
+  "original_decoration_count": 16,
+  "new_photos": 3,
+  "changes_to_reference": [
+    "Wedding palette",
+    "Couple names and date",
+    "Three contemporary close-up photos",
+    "Actual two venues",
+    "Six actual program points",
+    "Dress-code model and six fabrics from version 1",
+    "Confirmed RSVP fields",
+    "Additional contacts and countdown sections in reference typography"
+  ],
+  "first_version_sha256": {
+    "index.html": "f1b1a3fba7040ce0fe3617ef2309b02d2633a415f47de0ba076e9d3d43ffb7ea",
+    "style.css": "3a4600644820de9212b90cd0f1c14247a6705091e4ac262b15f2bd00361f7733",
+    "script.js": "43193bab7aecae665f0914bc3262c6fce90abd7bbd14a25e4e42187aa49f3ddd"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "sections": [
+    "hero",
+    "invite",
+    "location",
+    "timeline",
+    "dresscode",
+    "rsvp",
+    "contacts",
+    "countdown",
+    "finale"
+  ],
+  "local_resource_references": 52,
+  "unique_ids": 16,
+  "fonts": [
+    "Sloop Script Pro",
+    "Vetrino",
+    "Montserrat"
+  ],
+  "original_heading_svgs": 9,
+  "original_decorations": 16,
+  "new_modern_photos": 3,
+  "dresscode_files": "unchanged byte for byte",
+  "first_version": "unchanged SHA-256",
+  "rejected_design_references": 0,
+  "reference_coordinates_320": {
+    "hero invitation": [
+      28,
+      9,
+      268,
+      36
+    ],
+    "hero names": [
+      62,
+      50,
+      196,
+      120
+    ],
+    "hero card initial": [
+      10,
+      417,
+      300,
+      400
+    ],
+    "hero card movement": [
+      0,
+      -290,
+      3000,
+      2000
+    ],
+    "hero ribbon": [
+      -51,
+      386,
+      377,
+      251
+    ],
+    "invite chandelier": [
+      97,
+      48,
+      127,
+      118
+    ],
+    "main photo": [
+      65,
+      191,
+      190,
+      249
+    ],
+    "left photo": [
+      -22,
+      247,
+      85,
+      138
+    ],
+    "right photo": [
+      257,
+      247,
+      85,
+      138
+    ],
+    "invite title": [
+      30,
+      477,
+      260,
+      83
+    ],
+    "location title": [
+      70,
+      83,
+      181,
+      83
+    ],
+    "timing title": [
+      78,
+      187,
+      164,
+      38
+    ],
+    "dresscode title": [
+      77,
+      98,
+      176,
+      51
+    ],
+    "rsvp title": [
+      69,
+      103,
+      183,
+      84
+    ],
+    "final roses": [
+      29,
+      39,
+      263,
+      263
+    ],
+    "final line one": [
+      29,
+      348,
+      171,
+      42
+    ],
+    "final line two": [
+      135,
+      360,
+      155,
+      30
+    ]
+  },
+  "limitations": "Visual review performed in native Chrome after explicit user request. Whole page viewed at desktop layout up to512px; corrected timer, program sheet and finale rechecked in iPhone16 emulation at393x852. No browser assertion of pixel-perfect identity.",
+  "rsvp": "disabled until confirmed handler exists",
+  "chat": "disabled until actual URL exists",
+  "satin_seams": "Original ribbons continued over following section backgrounds",
+  "visual_fixes": [
+    "Timer digits stay horizontal",
+    "Six program entries define paper height",
+    "Lace uses nine-slice border instead of vertical stretching",
+    "Bow is below final entry",
+    "Program explanations enlarged",
+    "Rose appearance remains inside finale"
+  ],
+  "polish_20261209": {
+    "static_resources": 56,
+    "venue_names": "fit single line at320/360/393/512",
+    "timeline_step": "105 instead of70 composition units (1.5x)",
+    "timer_gap": "8 instead of12 units",
+    "generated_cards": "intrinsic proportions, no stretching",
+    "browser": "Chrome desktop512 and mobile393; seams, tall card, scrolling stages, conditional preferences, Nice Select and absent-endpoint error observed",
+    "rsvp_tests": "PASS: conditional muting and re-enable, loading and confirmed success, HTTP error, false-success rejection, timeout, double-submit protection, input preservation; mocked requests only",
+    "endpoint": "not configured; no saved-response claim without server confirmation"
+  },
+  "refine_20261209": {
+    "chandelier": "150u wide, centered, emerges to top46u",
+    "gallery_gap": "about12px at393px",
+    "timeline_gap": "35u to17.5u; title-to-list gap35u",
+    "roses": "two rings on left only; +40px down; separate clipped art layer",
+    "buttons": "no disabled HTML attributes or JS mutations, no opacity reduction",
+    "demo": "loading/success/error available via active demo buttons; no network or data storage",
+    "checks": "Node VM demo/real request branches passed; JS syntax, resources, IDs and markup passed; this refinement did not run another browser review"
+  }
+}

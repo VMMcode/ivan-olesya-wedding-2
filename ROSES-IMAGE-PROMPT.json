@@ -1,0 +1,10 @@
+{
+  "prompt": "Edit target: the attached transparent image of two upside-down burgundy roses. Make exactly one localized change: remove the single plain gold ring resting on the RIGHT rose, reconstruct the natural burgundy petals beneath it. Keep the two rings around the LEFT rose/stem exactly as they are: one plain gold band and one diamond engagement ring. Preserve the two roses, long stems, leaves, overall square composition, photographic material, color, lighting, position and scale. Do not add any objects. Preserve genuinely transparent background and all transparent edges. Exactly TWO rings in the final image, both on the left rose, and ZERO rings on the right rose.",
+  "source": "C:\\Users\\Марьяна\\.codex\\generated_images\\01a255d6-9297-7571-a250-c2fb7aae9c21\\exec-3c2cae49-9700-4b7a-ba38-13e748c2b2d2.png",
+  "tool": "built-in image_gen",
+  "file": "img/contacts-roses-two-rings.webp",
+  "size": [
+    1254,
+    1254
+  ]
+}
