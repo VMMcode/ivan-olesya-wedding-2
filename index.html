@@ -9,11 +9,23 @@
   <link rel="preload" href="fonts/sloop-script-pro.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/vetrino.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="vendor/nice-select2.css">
-  <link rel="stylesheet" href="style.css?v=20261209-mobile-fix-1">
+  <link rel="stylesheet" href="style.css?v=20261210-envelope-1">
   <script src="vendor/nice-select2.min.js" defer></script>
-  <script src="script.js?v=20261209-mobile-fix-1" defer></script>
+  <script src="script.js?v=20261210-envelope-1" defer></script>
+  <link rel="preload" as="image" href="img/envelope-poster.webp">
 </head>
 <body>
+  <!-- Конверт: без JavaScript приглашение сразу доступно. -->
+  <div class="envelope" data-envelope role="dialog" aria-modal="true" aria-label="Открыть свадебное приглашение" hidden>
+    <div class="envelope__stage">
+      <video class="envelope__video" data-envelope-video src="img/envelope-open.mp4" poster="img/envelope-poster.webp" preload="auto" muted playsinline webkit-playsinline disablepictureinpicture aria-hidden="true"></video>
+      <button class="envelope__button" type="button" data-envelope-open>
+        <span class="envelope__label">Нажми, чтоб открыть приглашение</span>
+      </button>
+      <button class="envelope__skip" type="button" data-envelope-skip hidden>Пропустить</button>
+    </div>
+  </div>
+
   <main class="page">
     <!-- Первый экран: начало -->
     <section class="hero" aria-labelledby="hero-title">
@@ -22,7 +34,7 @@
       <img class="hero__anthurium hero__anthurium--right decor-burgundy" src="img/ref-anthurium-right.webp" alt="" >
       <img class="hero__anemone decor-burgundy" src="img/ref-anemone-left.webp" alt="" >
       <p class="hero__invitation"><img src="img/ref-invitation.svg" alt="" ><span class="visually-hidden">Приглашение на свадьбу</span></p>
-      <h1 class="hero__names" id="hero-title" aria-label="Иван и Олеся"><span>Иван</span><span class="hero__ampersand" aria-hidden="true">&amp;</span><span>Олеся</span></h1>
+      <h1 class="hero__names" id="hero-title" tabindex="-1" aria-label="Иван и Олеся"><span>Иван</span><span class="hero__ampersand" aria-hidden="true">&amp;</span><span>Олеся</span></h1>
       <div class="hero__card" data-card-rise>
         <img class="hero__glove" src="img/ref-glove.webp" alt="" >
         <time class="hero__date" datetime="2027-02-27"><span>27 февраля</span><span>2027 года</span></time>
