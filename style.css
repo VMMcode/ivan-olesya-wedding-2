@@ -332,7 +332,7 @@ button:disabled { cursor: default; opacity: .6; }
 .timeline__item { width: calc(115 * var(--u)); min-height: calc(70 * var(--u)); }
 .timeline__item + .timeline__item { margin-top: 0; }
 .timeline__name { font-size: calc(11 * var(--u)); line-height: 1.25; }
-.timeline__note { position: relative; z-index: 3; width: calc(258 * var(--u)); margin-top: calc(24 * var(--u)); margin-bottom: calc(10 * var(--u)); color: var(--bg-color); font-size: calc(12 * var(--u)); }
+.timeline__note { position: absolute; z-index: 3; left: 50%; bottom: calc(96 * var(--u)); width: calc(240 * var(--u)); margin: 0; transform: translateX(-50%); font-size: calc(10 * var(--u)); line-height: 1.5; text-align: center; }
 /* Как в Артём/Анастасия: активный этап и увеличение иконки. */
 /* Keep text out of a translucent parent layer on iOS Safari. */
 .timeline.is-scroll-ready .timeline__time,
@@ -419,7 +419,7 @@ button:disabled { cursor: default; opacity: .6; }
 .invite__photo--right { left: calc(255 * var(--u) + var(--photo-gap)); }
 .timeline { --item-gap: calc(17.5 * var(--u)); }
 .timeline__list { top: calc(138 * var(--u) + 2 * var(--item-gap)); gap: var(--item-gap); }
-.timeline__note { font-size: calc(10 * var(--u)); color: rgb(254 246 234 / 65%); }
+.timeline__note { color: rgb(99 19 24 / 78%); }
 /* Обрезается только слой роз, ткань по-прежнему выходит вверх. */
 .contacts__art { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
 .contacts__roses { z-index: 0; top: calc(-15 * var(--u) + 4rem); }
